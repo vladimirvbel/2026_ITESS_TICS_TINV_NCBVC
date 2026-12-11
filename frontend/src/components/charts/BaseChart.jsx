@@ -1,4 +1,6 @@
 import ReactECharts from 'echarts-for-react'
+import { Download } from 'lucide-react'
+import { useRef } from 'react'
 
 const BASE = {
   backgroundColor: 'transparent',
@@ -14,6 +16,32 @@ const BASE = {
   },
 }
 
-export default function BaseChart({ option, height = 340 }) {
-  return <ReactECharts option={{ ...BASE, ...option }} style={{ height }} notMerge lazyUpdate />
+/** Gráfica base: aplica el tema y ofrece la descarga en PNG (se genera en el navegador). */
+export default function BaseChart({ option, height = 340, fileName = 'grafica' }) {
+  const ref = useRef(null)
+
+  const download = () => {
+    const chart = ref.current?.getEchartsInstance()
+    if (!chart) return
+    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#090A0F' })
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${fileName}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`
+    a.click()
+  }
+
+  return (
+    <div className='group relative'>
+      <button
+        type='button'
+        onClick={download}
+        title='Descargar PNG'
+        aria-label='Descargar gráfica como PNG'
+        className='absolute right-1 top-0 z-10 grid h-8 w-8 place-items-center rounded-lg bg-white/5 text-slate-300 opacity-0 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/15 hover:text-white focus-visible:opacity-100 group-hover:opacity-100'
+      >
+        <Download size={15} />
+      </button>
+      <ReactECharts ref={ref} option={{ ...BASE, ...option }} style={{ height }} notMerge lazyUpdate />
+    </div>
+  )
 }
