@@ -25,7 +25,7 @@ export default function CorrelationSection({ data }) {
 
   return (
     <section>
-      <SectionHeader icon={TrendingUp} title='Correlaciones y regresion lineal' subtitle='Dispersion con linea de tendencia' />
+      <SectionHeader icon={TrendingUp} title='Correlaciones y regresión lineal' subtitle='Dispersión con línea de tendencia' />
       <div className='grid gap-4 lg:grid-cols-2'>
         {items.map(({ c, pair, points }) => (
           <Card key={c.variable}>

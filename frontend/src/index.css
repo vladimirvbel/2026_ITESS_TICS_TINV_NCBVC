@@ -1,5 +1,78 @@
 ﻿@import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Paleta unica: premium oscura */
+:root {
+  --bg: #090A0F;
+  --surface: #141724;
+  --primary: #8B5CF6;
+  --secondary: #22D3EE;
+  --success: #10B981;
+  --text: #F8FAFC;
+  --glass: rgba(20, 23, 36, 0.55);
+  --glow: 0 0 40px -12px rgba(139, 92, 246, 0.45);
+}
+
 html { color-scheme: dark; scroll-behavior: smooth; }
-body { margin: 0; font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif; background: #020617; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); }
+
+/* Fondo vivo: orbes que se mueven solos */
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora::before { background: var(--primary); top: -22vmax; left: -15vmax; }
+.aurora::after { background: var(--secondary); bottom: -28vmax; right: -15vmax; animation-delay: -9s; }
+@keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+
+/* Vidrio con borde de 1px en degradado */
+.glass {
+  position: relative;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 22px;
+  box-shadow: var(--glow);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(255,255,255,0.22), transparent 40%, var(--secondary) 130%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Foco de luz que sigue al cursor */
+.spotlight {
+  background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 92, 246, 0.14), transparent 60%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -22,7 +22,7 @@ export function normalizeError(err) {
   const body = err?.response?.data
   if (body?.error) return { error: body.error, detalle: body.detalle ?? '' }
   if (err?.code === 'ERR_NETWORK') {
-    return { error: 'Sin conexión con el servidor', detalle: 'Verifica que el backend este corriendo en http://localhost:8080.' }
+    return { error: 'Sin conexión con el servidor', detalle: 'Verifica que el backend esté corriendo en http://localhost:8080.' }
   }
   return { error: 'Error inesperado', detalle: err?.message ?? 'Intenta de nuevo.' }
 }

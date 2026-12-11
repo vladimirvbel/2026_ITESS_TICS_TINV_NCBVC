@@ -5,12 +5,13 @@ import Card from '../ui/Card'
 import SectionHeader from '../ui/SectionHeader'
 import NormalCurveChart from '../charts/NormalCurveChart'
 import BoxPlotChart from '../charts/BoxPlotChart'
+import Segmented from '../ui/Segmented'
 import { GROUP_COLORS, fmt, pValueLabel } from '../../utils/formatters'
 
 const TABS = [
   { id: 'trabajo', label: 'Trabajo', key: 'porTrabajo' },
   { id: 'beca', label: 'Beca', key: 'porBeca' },
-  { id: 'genero', label: 'Genero', key: 'porGenero' },
+  { id: 'genero', label: 'Género', key: 'porGenero' },
 ]
 
 function HypothesisCard({ t }) {
@@ -41,14 +42,9 @@ export default function GroupsSection({ data }) {
 
   return (
     <section>
-      <SectionHeader icon={Users} title='Comparacion entre grupos' subtitle='Curvas, boxplots y pruebas t de Welch' />
-      <div className='mb-4 flex gap-2'>
-        {TABS.map((t) => (
-          <button key={t.id} type='button' onClick={() => setTab(t.id)} className='relative rounded-full px-4 py-1.5 text-sm text-slate-200'>
-            {tab === t.id && <motion.span layoutId='group-tab' className='absolute inset-0 rounded-full bg-indigo-500/40' />}
-            <span className='relative'>{t.label}</span>
-          </button>
-        ))}
+      <SectionHeader icon={Users} title='Comparación entre grupos' subtitle='Curvas, boxplots y pruebas t de Welch' />
+      <div className='mb-4'>
+        <Segmented id='groups-tab' value={tab} onChange={setTab} options={TABS.map((t) => ({ id: t.id, label: t.label }))} />
       </div>
       <AnimatePresence mode='wait'>
         <motion.div key={tab} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }}>

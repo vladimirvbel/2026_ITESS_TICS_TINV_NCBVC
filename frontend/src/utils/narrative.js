@@ -6,7 +6,7 @@ export function buildPersonalConclusion(data, registro) {
   const grupo = data.porTrabajo?.find((g) => g.etiqueta === (registro.trabaja ? 'Trabaja' : 'No trabaja'))
   const subgrupo = registro.trabaja ? 'quienes trabajan' : 'quienes no trabajan'
   return [
-    `El grupo (${totalRegistros} alumnos) tiene una felicidad media de ${fmt(felicidad.media)} con desviacion estandar de ${fmt(felicidad.desviacionEstandar)}.`,
+    `El grupo (${totalRegistros} alumnos) tiene una felicidad media de ${fmt(felicidad.media)} con desviación estándar de ${fmt(felicidad.desviacionEstandar)}.`,
     rp?.conclusionGrupo ?? '',
     `La felicidad del grupo depende principalmente de ${rp?.factorPrincipal ?? 'los factores analizados'} (r = ${fmt(rp?.correlacionPrincipal)}).`,
     `Yo obtuve ${fmt(registro.totalFelicidad)} (${registro.clasificacion}), con puntaje Z de ${fmt(registro.puntajeZ)}, es decir, en el percentil ${fmt(registro.percentil, 1)} del grupo completo.`,

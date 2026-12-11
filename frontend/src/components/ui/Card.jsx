@@ -1,13 +1,23 @@
 import { motion } from 'framer-motion'
+import { useRef } from 'react'
 
+/** Tarjeta de vidrio con foco de luz que sigue al cursor. */
 export default function Card({ children, className = '', delay = 0, ...rest }) {
+  const ref = useRef(null)
+  const onMove = (e) => {
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      ref={ref}
+      onMouseMove={onMove}
+      initial={{ opacity: 0, y: 28, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
-      className={`rounded-2xl border border-white/10 bg-slate-900/60 p-5 shadow-xl backdrop-blur ${className}`}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`glass spotlight p-5 ${className}`}
       {...rest}
     >
       {children}
